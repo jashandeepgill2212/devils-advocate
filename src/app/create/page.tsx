@@ -109,7 +109,7 @@ export default function CreateDebatePage() {
         </p>
       </div>
 
-      <form onSubmit={handleStart} style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px', mdGridTemplateColumns: '1.2fr 0.8fr' }} className="create-grid">
+      <form onSubmit={handleStart} style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px' }}>
         {/* Left Side fields */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           
