@@ -297,7 +297,7 @@ export async function POST(
         }
 
         // 4. Evidence Master
-        const totalEvidenceItems = debateRounds.reduce((acc, r) => acc + (r.analysis?.evidence?.length || 0), 0);
+        const totalEvidenceItems = debateRounds.reduce((acc, r) => acc + ((r.analysis as any)?.evidence?.length || 0), 0);
         if (totalEvidenceItems >= 3) {
           await checkAndUnlock('evidence_master');
         }
