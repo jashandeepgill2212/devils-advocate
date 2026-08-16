@@ -1,0 +1,124 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String            @id @default(cuid())
+  name         String
+  email        String            @unique
+  passwordHash String
+  createdAt    DateTime          @default(now())
+  level        String            @default("Novice")
+  xp           Int               @default(0)
+  debates      Debate[]
+  achievements UserAchievement[]
+}
+
+model Debate {
+  id                 String                 @id @default(cuid())
+  userId             String
+  user               User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic              String
+  userPosition       String // FOR, AGAINST, CUSTOM
+  customPositionText String?
+  mode               String // DevilsAdvocate, Socratic, Steelman, ExpertCrossExamination, CompetitiveDebate, ResearchDebate
+  difficulty         String // Beginner, Intermediate, Advanced, Expert, Nightmare
+  status             String // IN_PROGRESS, COMPLETED
+  startedAt          DateTime               @default(now())
+  completedAt        DateTime?
+  overallScore       Float                  @default(0)
+  rounds             DebateRound[]
+  relationships      ArgumentRelationship[]
+  metrics            DebateMetric[]
+}
+
+model DebateRound {
+  id          String            @id @default(cuid())
+  debateId    String
+  debate      Debate            @relation(fields: [debateId], references: [id], onDelete: Cascade)
+  roundNumber Int
+  speaker     String // USER, AI
+  content     String
+  createdAt   DateTime          @default(now())
+  analysis    ArgumentAnalysis?
+}
+
+model ArgumentAnalysis {
+  id                  String         @id @default(cuid())
+  roundId             String         @unique
+  round               DebateRound    @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  claim               String // Main claim extracted
+  reasoning           String // Logic summary
+  claimsJson          String // JSON stringified array of all identified sub-claims
+  assumptionsJson     String // JSON stringified array of assumptions
+  strengthScore       Float
+  logicScore          Float
+  evidenceScore       Float
+  relevanceScore      Float
+  consistencyScore    Float
+  clarityScore        Float
+  persuasivenessScore Float
+  fallacies           Fallacy[]
+  evidence            EvidenceItem[]
+}
+
+model Fallacy {
+  id           String           @id @default(cuid())
+  analysisId   String
+  analysis     ArgumentAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  type         String // Ad Hominem, Strawman, etc.
+  confidence   Float
+  explanation  String
+  howToImprove String
+}
+
+model EvidenceItem {
+  id             String           @id @default(cuid())
+  analysisId     String
+  analysis       ArgumentAnalysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  source         String
+  title          String
+  url            String?
+  relevanceScore Float
+  category       String // Strong, Moderate, Weak, Anecdotal, Unsupported
+  summary        String?
+}
+
+model ArgumentRelationship {
+  id               String @id @default(cuid())
+  debateId         String
+  debate           Debate @relation(fields: [debateId], references: [id], onDelete: Cascade)
+  sourceRoundId    String
+  targetRoundId    String
+  relationshipType String // SUPPORTS, ATTACKS, CONTRADICTS, DEPENDS_ON, RESPONDS_TO
+}
+
+model DebateMetric {
+  id       String @id @default(cuid())
+  debateId String
+  debate   Debate @relation(fields: [debateId], references: [id], onDelete: Cascade)
+  metric   String // LOGIC, EVIDENCE, RELEVANCE, CONSISTENCY, REBUTTALS, CLARITY, PERSUASIVENESS
+  score    Float
+}
+
+model Achievement {
+  id          String            @id @default(cuid())
+  name        String            @unique
+  description String
+  icon        String // Lucide icon name
+  users       UserAchievement[]
+}
+
+model UserAchievement {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  earnedAt      DateTime    @default(now())
+}
