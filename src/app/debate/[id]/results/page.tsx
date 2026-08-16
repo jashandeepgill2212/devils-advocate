@@ -5,10 +5,11 @@ import { useParams, useRouter } from 'next/navigation';
 import { 
   Award, TrendingUp, AlertTriangle, AlertCircle, FileText, 
   Lightbulb, ShieldAlert, GitFork, ArrowLeft, RotateCcw, 
-  ChevronRight, BookOpen 
+  ChevronRight, BookOpen ,CheckCircle2
 } from 'lucide-react';
 import { ReactFlow, Controls, Background, MiniMap } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+
 
 interface Metric {
   metric: string;
@@ -136,7 +137,7 @@ export default function ResultsPage() {
 
   if (loading || !debate || !judgeReport) {
     return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyCentert: 'center', gap: '16px', padding: '100px 0' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '16px', padding: '100px 0' }}>
         <div style={{ width: '40px', height: '40px', border: '3px solid var(--border)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 1s linear infinite' }} className="spinner" />
         <span style={{ color: 'var(--muted-foreground)', fontSize: '0.95rem' }}>Compiling debate results & reasoning scorecard...</span>
         <style jsx global>{`
@@ -215,7 +216,7 @@ export default function ResultsPage() {
 
       {/* 1. PERFORMANCE TAB */}
       {activeTab === 'performance' && (
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '28px', mdGridTemplateColumns: '1.2fr 0.8fr' }} className="results-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '28px' }} className="results-grid">
           
           {/* Left Column: Scores & Weak/Strong details */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
@@ -223,7 +224,7 @@ export default function ResultsPage() {
             {/* Score Metrics */}
             <div className="glass" style={{ padding: '28px', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 600 }}>Reasoning Scorecard</h3>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', smGridTemplateColumns: 'repeat(3, 1fr)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 {Object.entries(judgeReport.metrics).map(([metric, score]) => (
                   <div key={metric} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <span style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)', textTransform: 'capitalize' }}>
@@ -241,7 +242,7 @@ export default function ResultsPage() {
             </div>
 
             {/* Strongest and Weakest Arguments */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '20px', smGridTemplateColumns: '1fr 1fr' }} className="argument-comparison">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '20px'}} className="argument-comparison">
               {/* Strongest */}
               <div className="glass" style={{ padding: '20px', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '12px', borderLeft: '3px solid var(--success)' }}>
                 <span style={{ fontSize: '0.75rem', color: 'var(--success)', fontWeight: 600 }}>YOUR STRONGEST ARGUMENT</span>
@@ -299,7 +300,7 @@ export default function ResultsPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
             
             {/* Overall Score Circle */}
-            <div className="glass" style={{ padding: '28px', borderRadius: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyCentert: 'center', textAlign: 'center', gap: '12px' }}>
+            <div className="glass" style={{ padding: '28px', borderRadius: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '12px' }}>
               <span style={{ fontSize: '0.8rem', color: 'var(--muted-foreground)', letterSpacing: '0.05em' }}>OVERALL PERFORMANCE SCORE</span>
               <div style={{
                 position: 'relative',
@@ -389,7 +390,7 @@ export default function ResultsPage() {
             Interactive argument map: Nodes represent user assertions (left), AI rebuttals (right) and supporting claims or detected flaws. Drag to explore, zoom, and select a node to view its logical context.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '20px', lgGridTemplateColumns: '1.5fr 0.5fr' }} className="map-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '20px' }} className="map-grid">
             
             {/* React Flow Graph Wrapper */}
             <div style={{ height: '600px', border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden', backgroundColor: '#09090b', position: 'relative' }}>
@@ -461,7 +462,7 @@ export default function ResultsPage() {
                   )}
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyCentert: 'center', height: '100%', color: 'var(--muted-foreground)', textAlign: 'center', gap: '8px', paddingTop: '100px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--muted-foreground)', textAlign: 'center', gap: '8px', paddingTop: '100px' }}>
                   <GitFork style={{ width: '24px', height: '24px', opacity: 0.5 }} />
                   <span style={{ fontSize: '0.85rem' }}>Select any map node to inspect claims, assumptions, fallacies and evidence details.</span>
                 </div>

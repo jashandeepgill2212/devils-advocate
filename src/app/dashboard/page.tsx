@@ -204,14 +204,14 @@ export default function UserDashboardPage() {
         {/* Right Cards: Quick stats rings */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
           {/* Completed debates count */}
-          <div className="glass" style={{ padding: '20px', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyCentert: 'center', gap: '4px' }}>
+          <div className="glass" style={{ padding: '20px', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
             <span style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>DEBATES RUN</span>
             <span style={{ fontSize: '2rem', fontWeight: 700, color: '#ffffff' }}>{progress.debatesCompleted}</span>
             <span style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>Completed sessions</span>
           </div>
 
           {/* Average Score */}
-          <div className="glass" style={{ padding: '20px', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyCentert: 'center', gap: '4px' }}>
+          <div className="glass" style={{ padding: '20px', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' }}>
             <span style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>AVERAGE RATING</span>
             <span style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--accent)' }}>{progress.averageScore} <span style={{ fontSize: '0.95rem', color: 'var(--muted-foreground)' }}>/100</span></span>
             <span style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>Reasoning accuracy</span>
@@ -221,7 +221,7 @@ export default function UserDashboardPage() {
       </div>
 
       {/* Main Grid: Historical list vs Charts/Achievements */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '28px', lgGridTemplateColumns: '1.2fr 0.8fr' }} className="main-dashboard-grid">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '28px' }} className="main-dashboard-grid">
         
         {/* Left Column: Historical debates list */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>

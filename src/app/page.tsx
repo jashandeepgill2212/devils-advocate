@@ -12,12 +12,12 @@ export default function LandingPage() {
         borderBottom: '1px solid var(--border)',
         background: 'radial-gradient(circle at 50% 30%, rgba(255, 59, 48, 0.05) 0%, transparent 70%)',
       }}>
-        <div className="container" style={{
+        <div className="container hero-grid" style={{
           display: 'grid',
           gridTemplateColumns: '1fr',
           gap: '48px',
           alignItems: 'center',
-        }} className="hero-grid">
+        }} >
           {/* Left Text */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{
@@ -175,7 +175,7 @@ export default function LandingPage() {
           }}>
             {/* Card 1: Debate */}
             <div className="glass" style={{ padding: '24px', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyCentert: 'center', color: 'var(--accent)' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)' }}>
                 <Swords style={{ width: '20px', height: '20px' }} />
               </div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Debate</h3>
@@ -186,7 +186,7 @@ export default function LandingPage() {
 
             {/* Card 2: Analyze */}
             <div className="glass" style={{ padding: '24px', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyCentert: 'center', color: 'var(--accent)' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)' }}>
                 <GitFork style={{ width: '20px', height: '20px' }} />
               </div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Analyze</h3>
@@ -197,7 +197,7 @@ export default function LandingPage() {
 
             {/* Card 3: Improve */}
             <div className="glass" style={{ padding: '24px', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyCentert: 'center', color: 'var(--accent)' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)' }}>
                 <HelpCircle style={{ width: '20px', height: '20px' }} />
               </div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Improve</h3>
@@ -208,7 +208,7 @@ export default function LandingPage() {
 
             {/* Card 4: Master */}
             <div className="glass" style={{ padding: '24px', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyCentert: 'center', color: 'var(--accent)' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '4px', backgroundColor: 'var(--muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)' }}>
                 <BarChart3 style={{ width: '20px', height: '20px' }} />
               </div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>Master</h3>

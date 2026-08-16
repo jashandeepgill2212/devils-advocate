@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/generative-ai';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Initialize the Gemini API if key is available
 const geminiKey = process.env.GEMINI_API_KEY || '';

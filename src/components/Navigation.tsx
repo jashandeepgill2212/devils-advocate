@@ -86,7 +86,7 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop Menu */}
-        <div style={{ display: 'none', alignItems: 'center', gap: '24px', mdDisplay: 'flex' }} className="desktop-menu">
+        <div style={{ display: 'none', alignItems: 'center', gap: '24px' }} className="desktop-menu">
           {loading ? (
             <div style={{ width: '120px', height: '20px' }} className="skeleton" />
           ) : user ? (
@@ -151,9 +151,8 @@ export default function Navigation() {
         {/* Mobile Toggle */}
         <button onClick={() => setMenuOpen(!menuOpen)} className="btn-secondary" style={{
           padding: '6px',
-          display: 'flex',
-          mdDisplay: 'none',
-        }} className="mobile-toggle">
+          display: 'flex'
+        }} >
           {menuOpen ? <X style={{ width: '20px', height: '20px' }} /> : <Menu style={{ width: '20px', height: '20px' }} />}
         </button>
       </div>

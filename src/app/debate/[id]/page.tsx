@@ -337,7 +337,7 @@ export default function DebateRoomPage() {
       </div>
 
       {/* Main Debate Grid */}
-      <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr', mdGridTemplateColumns: '1fr 1fr', overflow: 'hidden' }} className="debate-layout">
+      <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr', overflow: 'hidden' }} className="debate-layout">
         
         {/* Left Side: USER Chat & Metrics */}
         <div style={{ display: 'flex', flexDirection: 'column', borderRight: '1px solid var(--border)', backgroundColor: '#09090b', overflowY: 'auto', padding: '24px' }}>
@@ -581,7 +581,7 @@ export default function DebateRoomPage() {
             title="Steelman My Argument"
           >
             <Lightbulb style={{ width: '18px', height: '18px', color: 'var(--warning)' }} />
-            <span style={{ display: 'none', lgDisplay: 'inline' }} className="steelman-label">Steelman</span>
+            <span style={{ display: 'none' }} className="steelman-label">Steelman</span>
           </button>
 
           {/* Submit Trigger */}
