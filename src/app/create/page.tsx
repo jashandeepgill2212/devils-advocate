@@ -203,7 +203,7 @@ export default function CreateDebatePage() {
           {/* Mode Section */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 600 }}>3. Select Debate Mode</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', smGridTemplateColumns: '1fr 1fr' }} className="mode-grid">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }} className="mode-grid">
               {MODES.map((m) => {
                 const IconComponent = m.icon;
                 const selected = mode === m.id;
