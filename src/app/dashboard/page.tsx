@@ -157,7 +157,7 @@ export default function UserDashboardPage() {
       </div>
 
       {/* Grid: Stats Overview & Level Up Progress */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px', mdGridTemplateColumns: '1.2fr 0.8fr' }} className="stats-layout">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px' }} className="stats-layout">
         
         {/* Left Card: Progress Level & XP */}
         <div className="glass" style={{ padding: '24px', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
